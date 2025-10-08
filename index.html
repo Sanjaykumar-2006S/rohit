@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Login</title>
+</head>
+<body>
+
+    <!-- Facebook Login Button -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v13.0" nonce="abc123"></script>
+
+    <!-- Facebook Login Button -->
+    <div class="fb-login-button" data-width="auto" data-size="large" data-button-type="continue_with" data-use-continue-as="false" data-scope="public_profile,email" data-onlogin="checkLoginState();"></div>
+
+    <script>
+        // Initialize the Facebook SDK
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId      : 'YOUR_APP_ID',  // Replace with your Facebook App ID
+                cookie     : true,
+                xfbml      : true,
+                version    : 'v13.0'
+            });
+        };
+
+        // Callback function for the login status
+        function checkLoginState() {
+            FB.getLoginStatus(function(response) {
+                if (response.status === 'connected') {
+                    // User logged in, you can now access their data
+                    console.log('Logged in', response);
+                } else {
+                    console.log('User not logged in');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
